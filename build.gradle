@@ -7,7 +7,7 @@
  */
 
 group = "com.etendoerp"
-version = "3.4.0"
+version = "27.1.0"
 description = "This module contains a set of functional agents, which are intended to be used as a basis or example to build more specific agents."
 ext.artifact = "copilot.agents"
 ext.repository = "https://maven.pkg.github.com/etendosoftware/com.etendoerp.copilot.extensions"
@@ -56,7 +56,7 @@ repositories {
  * Ex: implementation "com.sun.mail:javax.mail:1.6.2"
  */
 dependencies {
-    implementation('com.etendoerp:copilot.toolpack:3.1.0-SNAPSHOT')
-    implementation('com.etendoerp:etendorx:4.0.2-SNAPSHOT')
+    implementation('com.etendoerp:copilot.toolpack:[27.1.0,27.2.0)')
+    implementation('com.etendoerp:etendorx:[27.1.0,27.2.0)')
     implementation('com.etendoerp.platform:etendo-core:[27.1.0,27.2.0)')
 }
