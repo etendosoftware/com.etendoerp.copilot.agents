@@ -11,11 +11,9 @@ import static org.mockito.Mockito.when;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.ExpectedException;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockedConstruction;
 import org.mockito.MockedStatic;
@@ -34,9 +32,6 @@ import org.openbravo.test.base.TestConstants;
 
 public class InventoryProcessWebhookTest extends WeldBaseTest {
 
-    @Rule
-    public ExpectedException expectedException = ExpectedException.none();
-
     private InventoryProcessWebhook inventoryProcessWebhook;
 
     @Mock
@@ -52,7 +47,7 @@ public class InventoryProcessWebhookTest extends WeldBaseTest {
     private MockedStatic<OBContext> mockedOBContext;
     private MockedStatic<OBMessageUtils> mockedOBMessageUtils;
 
-    @Before
+    @BeforeEach
     public void setUp() throws Exception {
         // Initialize mocks
         MockitoAnnotations.openMocks(this);
@@ -79,7 +74,7 @@ public class InventoryProcessWebhookTest extends WeldBaseTest {
         when(obContext.getLanguage()).thenReturn(mockLanguage);
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         // Close static mocks
         if (mockedOBDal != null) {

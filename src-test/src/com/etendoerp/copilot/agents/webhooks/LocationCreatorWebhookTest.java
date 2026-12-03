@@ -11,11 +11,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 import org.jetbrains.annotations.NotNull;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.ExpectedException;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockedStatic;
 import org.mockito.MockitoAnnotations;
@@ -82,10 +80,7 @@ public class LocationCreatorWebhookTest extends WeldBaseTest {
   private MockedStatic<OBContext> mockedOBContext;
   private MockedStatic<OBMessageUtils> mockedOBMessageUtils;
 
-  @Rule
-  public ExpectedException expectedException = ExpectedException.none();
-
-  @Before
+  @BeforeEach
   @Override
   public void setUp() throws Exception {
     MockitoAnnotations.openMocks(this);
@@ -104,7 +99,7 @@ public class LocationCreatorWebhookTest extends WeldBaseTest {
         TestConstants.Clients.FB_GRP, TestConstants.Orgs.ESP_NORTE);
   }
 
-  @After
+  @AfterEach
   public void tearDown() {
     if (mockedOBDal != null) {
       mockedOBDal.close();
@@ -235,7 +230,6 @@ public class LocationCreatorWebhookTest extends WeldBaseTest {
     assertTrue(responseVars.containsKey(MESSAGE_KEY));
     assertEquals(expectedMessage, responseVars.get(MESSAGE_KEY));
   }
-
 
   // --- Missing Parameter Tests ---
 
